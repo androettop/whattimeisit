@@ -1,3 +1,33 @@
+/* theme tokens */
+
+:root {
+  color-scheme: light;
+  --bg: #fbfff7;
+  --text: #000000;
+  --accent: #67bc00;
+  --muted: rgba(0, 0, 0, 0.4);
+  --footer-text: #9e9e9e;
+  --footer-link: #7e7e7e;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #10140c;
+  --text: #eef5e6;
+  --muted: rgba(255, 255, 255, 0.5);
+  --footer-link: #c4c4c4;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #10140c;
+    --text: #eef5e6;
+    --muted: rgba(255, 255, 255, 0.5);
+    --footer-link: #c4c4c4;
+  }
+}
+
 html,
 body,
 #root {
@@ -10,7 +40,8 @@ body {
   font-family: "Manrope", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: #fbfff7;
+  background-color: var(--bg);
+  color: var(--text);
 }
 
 .container {
@@ -52,18 +83,18 @@ h1 {
 
 p.change-phrase {
   cursor: pointer;
-  color: rgba(0, 0, 0, 0.4);
+  color: var(--muted);
   user-select: none;
   outline: none;
 }
 
 .accent {
-  color: #67bc00;
+  color: var(--accent);
 }
 
 .change-btn {
   padding: 4px 16px;
-  border: 1px solid rgba(0, 0, 0, 0.4);
+  border: 1px solid var(--muted);
   border-radius: 4px;
   margin: 0 4px;
 }
@@ -71,7 +102,7 @@ p.change-phrase {
 /* footer */
 
 footer {
-  color: #9e9e9e;
+  color: var(--footer-text);
   height: 3rem;
   display: flex;
   justify-content: center;
@@ -79,7 +110,7 @@ footer {
 }
 
 footer a {
-  color: #7e7e7e;
+  color: var(--footer-link);
   margin-left: 0.25rem;
 }
 
@@ -102,7 +133,8 @@ footer span {
 .argMode h1,
 .argMode h2,
 .argMode footer,
-.argMode footer a {
+.argMode footer a,
+.argMode .theme-toggle {
   text-shadow: 0 0 10px #323232;
   color: white;
 }
@@ -115,10 +147,22 @@ footer span {
   background-position: center;
 }
 
+/* theme toggle */
+.theme-toggle {
+  border: none;
+  padding: 0;
+  color: var(--footer-link);
+  text-decoration: underline;
+  background: transparent;
+  font-family: "Manrope", sans-serif;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
 /* language selector */
 .language-select {
   border: none;
-  color: #7e7e7e;
+  color: var(--footer-link);
   text-decoration: underline;
   background: transparent;
   font-family: "Manrope", sans-serif;
@@ -138,7 +182,7 @@ footer span {
   footer {
     display: flex;
     flex-direction: column;
-    height: 6rem;
+    height: 8rem;
   }
   footer .divider {
     display: none;

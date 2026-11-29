@@ -7,6 +7,8 @@
   "click": "oder Klicken",
   "enableAiMode": "✨ KI-Modus aktivieren",
   "disableAiMode": "✨ KI-Modus deaktivieren",
+  "enableDarkMode": "🌙 Dunkelmodus",
+  "enableLightMode": "☀️ Hellmodus",
   "source": "Quelle",
   "github": "GitHub"
 }
