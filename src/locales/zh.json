@@ -7,6 +7,8 @@
   "click": "或点击",
   "enableAiMode": "✨ 启用AI模式",
   "disableAiMode": "✨ 禁用AI模式",
+  "enableDarkMode": "🌙 深色模式",
+  "enableLightMode": "☀️ 浅色模式",
   "source": "来源",
   "github": "GitHub"
 }

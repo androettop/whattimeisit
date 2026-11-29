@@ -13,10 +13,12 @@ import {
 import { throttle } from "./helpers/throttle";
 import { typewriter } from "./helpers/typewriter";
 import useStaticHandler from "./hooks/useStaticHandler";
+import useTheme from "./hooks/useTheme";
 import { useTranslation } from "react-i18next";
 
 function App() {
   const { t, i18n } = useTranslation();
+  const { theme, toggleTheme } = useTheme();
   const [isAiMode, setIsAiMode] = useState<boolean>(false);
   const [timezone, setTimezone] = useState<string>(get6PMTimezone());
   const [randomPhrase, setRandomPhrase] = useState<string>("");
@@ -68,6 +70,10 @@ function App() {
     handleChangePhraseAndTimezone();
 
     const phraseChangeHandler = (event: KeyboardEvent) => {
+      // Let Space activate focused native controls (e.g. the theme toggle).
+      const target = event.target as HTMLElement | null;
+      if (target?.closest("button, select, input, textarea")) return;
+
       if (event.code === "Space") {
         event.preventDefault();
         throttledHandleChangePhraseAndTimezone();
@@ -84,6 +90,13 @@ function App() {
   const handleToggleAiMode = () => {
     handleChangePhraseAndTimezone(!isAiMode);
     setIsAiMode(!isAiMode);
+  };
+
+  const handleToggleTheme = (e: React.MouseEvent<HTMLButtonElement>) => {
+    toggleTheme();
+    // After a mouse click, drop focus so Space keeps changing the phrase.
+    // Keyboard activation (detail === 0) keeps focus on the button.
+    if (e.detail > 0) e.currentTarget.blur();
   };
 
   const handleTitleUpdate = () => {
@@ -124,6 +137,12 @@ function App() {
           <a href="#" onClick={handleToggleAiMode}>
             {isAiMode ? t("disableAiMode") : t("enableAiMode")}
           </a>
+        </span>
+        <span className="divider">|</span>
+        <span>
+          <button type="button" className="theme-toggle" onClick={handleToggleTheme}>
+            {theme === "dark" ? t("enableLightMode") : t("enableDarkMode")}
+          </button>
         </span>
         <span className="divider">|</span>
         <span>

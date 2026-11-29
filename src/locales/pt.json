@@ -7,6 +7,8 @@
   "click": "ou Clique",
   "enableAiMode": "✨ Ativar Modo IA",
   "disableAiMode": "✨ Desativar Modo IA",
+  "enableDarkMode": "🌙 Modo escuro",
+  "enableLightMode": "☀️ Modo claro",
   "source": "Fonte",
   "github": "GitHub"
 }

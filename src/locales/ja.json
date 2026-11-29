@@ -7,6 +7,8 @@
   "click": "またはクリック",
   "enableAiMode": "✨ AIモードを有効化",
   "disableAiMode": "✨ AIモードを無効化",
+  "enableDarkMode": "🌙 ダークモード",
+  "enableLightMode": "☀️ ライトモード",
   "source": "ソース",
   "github": "GitHub"
 }
